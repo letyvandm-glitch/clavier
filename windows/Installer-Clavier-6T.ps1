@@ -3,8 +3,8 @@
 $ErrorActionPreference = 'Stop'
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
 
-$repo   = 'letyvandm-glitch/letyvandm-glitch.github.io'
-$refs   = @('heads/main', 'heads/claude/clavier-6-touches-app-jkz9pd')
+$repo   = 'letyvandm-glitch/clavier'
+$refs   = @('heads/main', 'heads/application-installable')
 $dest   = 'D:\Clavier-6T'
 $ua     = @{ 'User-Agent' = 'ClavierInstaller' }
 
@@ -30,7 +30,7 @@ foreach ($ref in $refs) {
         $ex = Join-Path $tmp ('x-' + [guid]::NewGuid().ToString('N'))
         Expand-Archive -LiteralPath $zip -DestinationPath $ex -Force
         $root = Get-ChildItem -LiteralPath $ex -Directory | Select-Object -First 1
-        $cand = Join-Path $root.FullName 'clavier'
+        $cand = $root.FullName
         if (Test-Path -LiteralPath (Join-Path $cand 'windows\Clavier.bat')) { $src = $cand; break }
         Write-Host '  Cette version ne contient pas encore les lanceurs, essai suivant ...'
     } catch { Write-Host "  Echec : $($_.Exception.Message)" }
